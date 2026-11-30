@@ -313,7 +313,7 @@ async function inspectHttpAndCrawlability(parsedUrl, { allowLocalhost = false } 
   if (headersObj['x-shopid'] || /cdn\.shopify\.com|Shopify\.theme/i.test(htmlSnippet)) {
     platformSignals.push('Shopify');
   }
-  if (/woocommerce/i.test(htmlSnippet)) {
+  if (/wp-content\/plugins\/woocommerce|wc-block-|woocommerce-layout|woocommerce-smallscreen|wc-ajax|<meta[^>]+generator[^>]+WooCommerce|<body[^>]+class=["'][^"']*\bwoocommerce\b/i.test(htmlSnippet)) {
     platformSignals.push('WooCommerce');
   } else if (/wp-content|wp-includes/i.test(htmlSnippet)) {
     platformSignals.push('WordPress');
@@ -321,7 +321,7 @@ async function inspectHttpAndCrawlability(parsedUrl, { allowLocalhost = false } 
   if (headersObj['x-powered-by']?.includes('Next.js') || /__NEXT_DATA__|\/_next\/static/i.test(htmlSnippet)) {
     platformSignals.push('Next.js');
   }
-  if (/webflow\.com|data-wf-domain/i.test(htmlSnippet)) {
+  if (/website-files\.com|data-wf-domain|data-wf-page|<meta[^>]+generator[^>]+Webflow/i.test(htmlSnippet)) {
     platformSignals.push('Webflow');
   }
   if (platformSignals.length === 0 && statusCode) {
